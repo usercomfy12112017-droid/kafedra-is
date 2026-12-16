@@ -1,0 +1,3 @@
+# Windows batch files must keep CRLF, otherwise cmd.exe may misread them
+*.bat text eol=crlf
+*.png binary
