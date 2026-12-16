@@ -1,0 +1,165 @@
+/* ІС кафедри — єдина таблиця стилів (адаптивна верстка: Flexbox, Grid, медіазапити) */
+:root {
+  --c-primary: #1f4e79;
+  --c-primary-dark: #163a5a;
+  --c-accent: #2e7d32;
+  --c-danger: #b3261e;
+  --c-bg: #f4f6f9;
+  --c-card: #ffffff;
+  --c-border: #d5dbe3;
+  --c-text: #1d2733;
+  --c-muted: #5f6b7a;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+a { color: var(--c-primary); }
+a:hover { color: var(--c-primary-dark); }
+
+/* ---------- Шапка та меню ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.6rem 1.25rem;
+  background: var(--c-primary);
+  color: #fff;
+}
+.topbar a { color: #fff; text-decoration: none; }
+.brand { font-weight: 700; font-size: 1.15rem; }
+.menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; flex: 1 1 auto; }
+.menu a { padding: 0.25rem 0.5rem; border-radius: 4px; }
+.menu a:hover { background: rgba(255, 255, 255, 0.18); }
+.userbox { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+.userbox .role { opacity: 0.8; }
+.inline { display: inline; margin: 0; }
+.nav-toggle, .burger { display: none; }
+
+/* ---------- Контент ---------- */
+.container { max-width: 1100px; margin: 1.25rem auto; padding: 0 1rem 2rem; }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; }
+
+.card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.toolbar .grow { flex: 1 1 220px; }
+.spacer { flex: 1 1 auto; }
+
+.alert { padding: 0.65rem 1rem; border-radius: var(--radius); margin-bottom: 1rem; border: 1px solid; }
+.alert.ok { background: #e8f5e9; border-color: #a5d6a7; color: #1b5e20; }
+.alert.err { background: #fdecea; border-color: #f5b5b0; color: #8a1c14; }
+
+/* ---------- Таблиці ---------- */
+.table-wrap { overflow-x: auto; background: var(--c-card); border: 1px solid var(--c-border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid var(--c-border); vertical-align: middle; }
+th { background: #eaeef4; font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f7f9fc; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td.actions { white-space: nowrap; }
+.empty { padding: 1.25rem; color: var(--c-muted); text-align: center; }
+
+/* ---------- Форми ---------- */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.25rem; }
+.form-grid .full { grid-column: 1 / -1; }
+label { display: block; font-weight: 600; margin-bottom: 0.2rem; font-size: 0.92rem; }
+input[type="text"], input[type="password"], input[type="number"], input[type="email"], select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  background: #fff;
+}
+input:focus, select:focus, button:focus-visible, a:focus-visible {
+  outline: 2px solid #5b9bd5;
+  outline-offset: 1px;
+}
+input[readonly] { background: #eef1f5; color: var(--c-muted); }
+.field-error { color: var(--c-danger); font-size: 0.85rem; margin-top: 0.2rem; }
+.hint { color: var(--c-muted); font-size: 0.85rem; }
+.form-actions { display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+
+/* ---------- Кнопки ---------- */
+.btn, button.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--c-primary);
+  border: 1px solid var(--c-primary);
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--c-primary-dark); color: #fff; }
+.btn.secondary { color: var(--c-primary); background: #fff; }
+.btn.secondary:hover { background: #eaeef4; color: var(--c-primary-dark); }
+.btn.danger { background: var(--c-danger); border-color: var(--c-danger); }
+.btn.danger:hover { background: #8a1c14; }
+.btn.small { padding: 0.25rem 0.6rem; font-size: 0.88rem; }
+.link-btn { background: none; border: none; color: #fff; font: inherit; cursor: pointer; text-decoration: underline; padding: 0; }
+
+/* ---------- Мітки оцінок ---------- */
+.badge { display: inline-block; min-width: 2.2rem; text-align: center; padding: 0.1rem 0.5rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; background: #e3f2fd; color: #0d47a1; }
+.badge.fail { background: #fdecea; color: #8a1c14; }
+.badge.none { background: #eceff1; color: var(--c-muted); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.stat { background: var(--c-card); border: 1px solid var(--c-border); border-radius: var(--radius); padding: 0.8rem 1rem; }
+.stat .value { font-size: 1.7rem; font-weight: 700; color: var(--c-primary); }
+.stat .label { color: var(--c-muted); font-size: 0.88rem; }
+
+.grade-form { display: flex; gap: 0.4rem; align-items: center; margin: 0; }
+.grade-form input[type="number"] { width: 5rem; }
+.grade-form input[type="text"] { width: 16rem; }
+
+.login-box { max-width: 380px; margin: 3rem auto; }
+
+footer { text-align: center; color: var(--c-muted); font-size: 0.85rem; padding: 1rem; }
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 720px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .burger { display: inline-block; cursor: pointer; font-size: 1.5rem; margin-left: auto; }
+  .menu { display: none; flex-direction: column; width: 100%; flex-basis: 100%; }
+  .nav-toggle:checked ~ .menu { display: flex; }
+  .userbox { width: 100%; justify-content: space-between; }
+  .grade-form { flex-wrap: wrap; }
+  .grade-form input[type="text"] { width: 100%; }
+  th, td { padding: 0.45rem 0.5rem; }
+}
+
+/* ---------- Друк відомості ---------- */
+@media print {
+  .topbar, .toolbar, .no-print, footer, .alert { display: none !important; }
+  body { background: #fff; }
+  .container { max-width: none; margin: 0; padding: 0; }
+  .table-wrap { border: none; }
+}
